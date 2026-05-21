@@ -1,0 +1,21 @@
+services:
+  keep-alive-monitor:
+    build: .
+    container_name: keep-alive-monitor
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - MONITOR_INTERVAL=60
+      - MONITOR_PORT=5000
+      - MONITOR_HOST=0.0.0.0
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./config.json:/app/config.json
+      - ./results.json:/app/results.json
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

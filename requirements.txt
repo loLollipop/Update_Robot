@@ -1,2 +1,4 @@
-# Keep-Alive Monitor
-# No external dependencies required - uses only Python standard library.
+# Keep-Alive Monitor - Server Edition
+flask>=2.3.0
+gunicorn>=21.0.0
+requests>=2.31.0
