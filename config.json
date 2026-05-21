@@ -1,0 +1,14 @@
+{
+  "targets": [
+    {
+      "name": "Example - Google",
+      "url": "https://www.google.com"
+    },
+    {
+      "name": "Example - GitHub",
+      "url": "https://github.com"
+    }
+  ],
+  "interval": 300,
+  "timeout": 10
+}
